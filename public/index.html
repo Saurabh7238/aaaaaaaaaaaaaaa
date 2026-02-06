@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puzzle Rooms</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="status">Disconnected — start the server: npm start, then open http://localhost:3000</div>
+  <div id="toasts"></div>
+
+  <div class="wrap">
+    <h1>Puzzle Rooms</h1>
+    <p class="sub">2 players, puzzle + timer + video call</p>
+
+    <section class="card">
+      <h2>Join Room</h2>
+      <div class="row">
+        <label>Name <input id="name" placeholder="Your name" maxlength="32"></label>
+        <label>Room ID <input id="room" placeholder="e.g. abc123" maxlength="64"></label>
+      </div>
+      <div class="row">
+        <button type="button" id="create">Create Room</button>
+        <button type="button" id="join">Join</button>
+      </div>
+      <div id="shareRow" class="hidden">
+        <input id="link" readonly>
+        <button type="button" id="copy">Copy Link</button>
+      </div>
+      <div id="roomErr" class="err"></div>
+    </section>
+
+    <section class="card">
+      <h2>Room</h2>
+      <p>Room: <span id="roomLabel">—</span> | People: <span id="peopleLabel">0/2</span></p>
+      <div id="peopleList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Puzzle</h2>
+      <label>Question <textarea id="question" rows="2" placeholder="Puzzle question..."></textarea></label>
+      <label>Answer (hidden) <input id="answer" placeholder="Correct answer" maxlength="200"></label>
+      <label>Seconds <input id="dur" type="number" min="10" max="3600" value="90"></label>
+      <div class="row">
+        <button type="button" id="startPuzzle">Start Puzzle</button>
+        <button type="button" id="resetPuzzle">Reset</button>
+      </div>
+      <div class="puzzle">
+        <p><strong>Active:</strong> <span id="activeQ">No puzzle</span></p>
+        <p><strong>Time left:</strong> <span id="timeLeft">—</span></p>
+        <div id="timeBar"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Answer</h2>
+      <div class="row">
+        <input id="myAnswer" placeholder="Your answer" maxlength="200">
+        <button type="button" id="send">Send</button>
+      </div>
+      <div id="answerResult"></div>
+      <div id="answerErr" class="err"></div>
+    </section>
+
+    <section class="card">
+      <h2>Video</h2>
+      <div class="videos">
+        <div><span>You</span><video id="localV" autoplay playsinline muted></video></div>
+        <div><span>Other</span><video id="remoteV" autoplay playsinline></video></div>
+      </div>
+      <div class="row">
+        <button type="button" id="startCam">Start Camera</button>
+        <button type="button" id="call">Call</button>
+        <button type="button" id="hangup">Hang Up</button>
+      </div>
+      <div id="videoErr" class="err"></div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>

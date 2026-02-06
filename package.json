@@ -1,0 +1,16 @@
+{
+  "name": "puzzle-duel-video-rooms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Two-person puzzle rooms with synced countdown and WebRTC video call.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
+
